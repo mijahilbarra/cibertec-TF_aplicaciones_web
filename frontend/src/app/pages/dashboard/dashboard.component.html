@@ -1,0 +1,31 @@
+<section class="dashboard">
+  <div class="panel">
+    <h1>Ranking de publicaciones por me gusta</h1>
+    <p>Top de publicaciones ahora.</p>
+    <div *ngIf="loading" class="state">Cargando...</div>
+    <div *ngIf="!loading && error" class="state error">{{ error }}</div>
+    <ol class="ranking" *ngIf="!loading && !error">
+      <li *ngFor="let post of rankingPosts">
+        <div>
+          <strong>{{ post.title }}</strong>
+          <span class="muted">por {{ post.authorName }}</span>
+        </div>
+        <span class="score">{{ post.likes }} me gusta</span>
+      </li>
+    </ol>
+  </div>
+
+  <div class="panel">
+    <h1>Ranking de usuarios</h1>
+    <p>Creadores ordenados por total de me gusta.</p>
+    <ol class="ranking" *ngIf="!error">
+      <li *ngFor="let user of rankingUsers">
+        <div>
+          <strong>{{ user.displayName || user.username }}</strong>
+          <span class="muted">{{ user.postCount }} publicaciones</span>
+        </div>
+        <span class="score">{{ user.totalLikes }} me gusta</span>
+      </li>
+    </ol>
+  </div>
+</section>

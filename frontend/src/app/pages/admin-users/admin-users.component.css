@@ -1,0 +1,47 @@
+.admin {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.panel {
+  background: rgba(16, 18, 24, 0.7);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 1.8rem;
+}
+
+.panel h1 {
+  font-family: var(--font-display);
+  margin-bottom: 0.4rem;
+}
+
+.panel p {
+  color: var(--muted);
+  margin-bottom: 1.4rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.table th {
+  color: var(--accent-soft);
+  font-weight: 600;
+}
+
+.state {
+  color: var(--muted);
+}
+
+.state.error {
+  color: #ffb4b4;
+}

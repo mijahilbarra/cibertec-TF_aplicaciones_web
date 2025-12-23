@@ -1,0 +1,28 @@
+<section class="admin">
+  <div class="panel">
+    <h1>Usuarios registrados</h1>
+    <p>Lista completa de cuentas activas.</p>
+
+    <div *ngIf="loading" class="state">Cargando...</div>
+    <div *ngIf="!loading && error" class="state error">{{ error }}</div>
+
+    <table *ngIf="!loading && !error" class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Usuario</th>
+          <th>Nombre</th>
+          <th>Correo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td>{{ user.id }}</td>
+          <td>{{ user.username }}</td>
+          <td>{{ user.displayName }}</td>
+          <td>{{ user.email }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

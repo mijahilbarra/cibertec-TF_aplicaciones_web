@@ -1,0 +1,124 @@
+.post-detail {
+  display: grid;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.post-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.post-headline h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  margin-bottom: 0.75rem;
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.post-content {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.post-content h1,
+.post-content h2,
+.post-content h3 {
+  font-family: var(--font-display);
+  margin: 0.8rem 0;
+}
+
+.post-content p {
+  margin: 0.4rem 0;
+}
+
+.comments {
+  display: grid;
+  gap: 1rem;
+}
+
+.comments-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.comments-head h2 {
+  font-family: var(--font-display);
+  margin: 0;
+}
+
+.empty {
+  color: var(--muted);
+}
+
+.comment-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+}
+
+.comment-card p {
+  margin: 0.5rem 0 0;
+}
+
+.comment-meta {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.comment-form {
+  display: grid;
+  gap: 0.75rem;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.comment-form textarea {
+  width: 100%;
+  margin-top: 0.4rem;
+  background: rgba(7, 10, 18, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  color: var(--text);
+  padding: 0.75rem 0.9rem;
+  resize: vertical;
+}
+
+.comment-login {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.state {
+  padding: 1rem 1.2rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.state.error {
+  border: 1px solid rgba(255, 120, 120, 0.6);
+  color: #ffdada;
+}

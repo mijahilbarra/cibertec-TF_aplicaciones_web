@@ -1,0 +1,36 @@
+<section class="form-shell">
+  <div class="form-card">
+    <h1>Crear cuenta</h1>
+    <p>Únete al panel y empieza a publicar.</p>
+
+    <form (ngSubmit)="submit()">
+      <label>
+        Usuario
+        <input type="text" name="username" [(ngModel)]="username" required />
+      </label>
+      <label>
+        Nombre a mostrar
+        <input type="text" name="displayName" [(ngModel)]="displayName" />
+      </label>
+      <label>
+        Correo
+        <input type="email" name="email" [(ngModel)]="email" required />
+      </label>
+      <label>
+        Contraseña
+        <input type="password" name="password" [(ngModel)]="password" required />
+      </label>
+
+      <button class="btn primary" type="submit" [disabled]="loading">
+        {{ loading ? 'Creando...' : 'Crear cuenta' }}
+      </button>
+
+      <p *ngIf="error" class="error">{{ error }}</p>
+    </form>
+
+    <div class="form-footer">
+      <span>¿Ya estás registrado?</span>
+      <a routerLink="/login">Ingresar</a>
+    </div>
+  </div>
+</section>

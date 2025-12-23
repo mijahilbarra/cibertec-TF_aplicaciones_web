@@ -1,0 +1,32 @@
+<section class="admin">
+  <div class="panel">
+    <h1>Publicaciones de todos los usuarios</h1>
+    <p>Vista administrativa con autores y métricas.</p>
+
+    <div *ngIf="loading" class="state">Cargando...</div>
+    <div *ngIf="!loading && error" class="state error">{{ error }}</div>
+
+    <article class="post-card" *ngFor="let post of posts">
+      <div class="post-header">
+        <div>
+          <h3>{{ post.title }}</h3>
+          <div class="meta">{{ post.authorName }} · {{ post.likes }} me gusta</div>
+        </div>
+        <div class="post-actions">
+          <button class="btn ghost" type="button" (click)="deleteComments(post)">
+            Eliminar comentarios
+          </button>
+          <button
+            class="btn danger"
+            type="button"
+            (click)="deletePost(post)"
+            [disabled]="isDeletingPost(post.id)"
+          >
+            Eliminar publicación
+          </button>
+        </div>
+      </div>
+      <div class="post-content" [innerHTML]="post.content | markdownLite"></div>
+    </article>
+  </div>
+</section>

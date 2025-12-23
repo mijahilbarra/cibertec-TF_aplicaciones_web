@@ -1,0 +1,36 @@
+package com.cibertec.clase3.infrastructure.controllers;
+
+import com.cibertec.clase3.application.usescases.dto.request.LoginRequest;
+import com.cibertec.clase3.application.usescases.dto.request.OAuthLoginRequest;
+import com.cibertec.clase3.application.usescases.dto.request.RegisterRequest;
+import com.cibertec.clase3.application.usescases.dto.response.AuthResponse;
+import com.cibertec.clase3.application.usescases.interfaces.IAuthUseCase;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/auth")
+@RequiredArgsConstructor
+public class AuthController {
+    private final IAuthUseCase authUseCase;
+
+    @PostMapping("/register")
+    public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest request) {
+        return ResponseEntity.ok(authUseCase.register(request));
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
+        return ResponseEntity.ok(authUseCase.login(request));
+    }
+
+    @PostMapping("/oauth")
+    public ResponseEntity<AuthResponse> oauth(@Valid @RequestBody OAuthLoginRequest request) {
+        return ResponseEntity.ok(authUseCase.oauthLogin(request));
+    }
+}

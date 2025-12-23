@@ -1,0 +1,58 @@
+.dashboard {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.panel {
+  background: rgba(16, 18, 24, 0.7);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 1.8rem;
+}
+
+.panel h1 {
+  font-family: var(--font-display);
+  margin-bottom: 0.4rem;
+}
+
+.panel p {
+  color: var(--muted);
+  margin-bottom: 1.4rem;
+}
+
+.ranking {
+  display: grid;
+  gap: 0.9rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ranking li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.score {
+  font-weight: 700;
+  color: var(--accent-soft);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.85rem;
+  display: block;
+}
+
+.state {
+  color: var(--muted);
+}
+
+.state.error {
+  color: #ffb4b4;
+}

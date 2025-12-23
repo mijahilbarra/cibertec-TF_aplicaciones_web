@@ -1,0 +1,26 @@
+<header class="site-header">
+  <nav class="nav">
+    <a class="logo" routerLink="/">Cibertec Board</a>
+    <div class="nav-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+      <a routerLink="/posts" routerLinkActive="active" *ngIf="authService.isLoggedIn()">Publicaciones</a>
+      <a routerLink="/dashboard" routerLinkActive="active" *ngIf="authService.isLoggedIn()">Panel</a>
+      <a routerLink="/admin/users" routerLinkActive="active" *ngIf="authService.isAdmin()">Usuarios admin</a>
+      <a routerLink="/admin/posts" routerLinkActive="active" *ngIf="authService.isAdmin()">Todas las publicaciones</a>
+      <a routerLink="/login" routerLinkActive="active" *ngIf="!authService.isLoggedIn()">Ingresar</a>
+      <a routerLink="/register" routerLinkActive="active" *ngIf="!authService.isLoggedIn()">Registrarse</a>
+    </div>
+    <div class="nav-actions" *ngIf="authService.user$ | async as user">
+      <span class="user-chip">{{ user.displayName }}</span>
+      <button class="btn ghost" type="button" (click)="authService.logout()">Salir</button>
+    </div>
+  </nav>
+</header>
+
+<main class="site-main">
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="site-footer">
+  <p>Cibertec Board - Publicaciones simples, en ranking.</p>
+</footer>

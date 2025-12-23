@@ -1,0 +1,83 @@
+<section class="hero">
+  <div class="hero-copy">
+    <span class="badge">Nueva ola de publicaciones cortas</span>
+    <h1>Cibertec Board mantiene tus ideas vivas, claras y en ranking.</h1>
+    <p>
+      Crea publicaciones con formato ligero, suma me gusta y mira el ranking de la comunidad
+      en tiempo real. Ingresa con OAuth (demo) o empieza con una cuenta nueva.
+    </p>
+    <div class="hero-actions">
+      <button class="btn primary" (click)="loginWithOAuth()" [disabled]="oauthLoading">
+        {{ oauthLoading ? 'Conectando...' : 'Ingresar con OAuth (demo)' }}
+      </button>
+      <a class="btn ghost" routerLink="/register">Crear cuenta</a>
+    </div>
+    <div class="hero-links">
+      <a routerLink="/login">¿Ya tienes cuenta? Inicia sesión</a>
+    </div>
+  </div>
+  <div class="hero-panel">
+    <div class="stat">
+      <span class="stat-title">Ranking en vivo</span>
+      <strong>Top de publicaciones por me gusta</strong>
+      <p>Mira lo que está subiendo ahora.</p>
+    </div>
+    <div class="stat">
+      <span class="stat-title">Formato rápido</span>
+      <strong># Headings + *bold*</strong>
+      <p>Reglas simples, salida limpia.</p>
+    </div>
+  </div>
+</section>
+
+<section class="posts">
+  <div class="section-head">
+    <h2>Últimas publicaciones</h2>
+    <p>Destacados públicos de la comunidad.</p>
+  </div>
+
+  <div *ngIf="labels.length" class="label-filter">
+    <span class="filter-label">Filtrar por etiqueta</span>
+    <div class="filter-chips">
+      <button
+        type="button"
+        class="filter-chip"
+        [class.active]="selectedLabelId === null"
+        (click)="selectLabel(null)"
+      >
+        Todas
+      </button>
+      <button
+        type="button"
+        class="filter-chip"
+        *ngFor="let label of labels"
+        [class.active]="selectedLabelId === label.id"
+        (click)="selectLabel(label.id)"
+      >
+        {{ label.name }}
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="state">Cargando publicaciones...</div>
+  <div *ngIf="!loading && error" class="state error">{{ error }}</div>
+
+  <div *ngIf="!loading && !error && filteredPosts.length === 0" class="state">
+    No hay publicaciones con esa etiqueta.
+  </div>
+
+  <div *ngIf="!loading && !error && filteredPosts.length" class="post-grid">
+    <article class="post-card" *ngFor="let post of filteredPosts">
+      <div class="post-meta">
+        <span class="author">{{ post.authorName }}</span>
+        <span class="likes">{{ post.likes }} me gusta</span>
+      </div>
+      <span *ngIf="post.labelName" class="label-chip">{{ post.labelName }}</span>
+      <h3>{{ post.title }}</h3>
+      <div class="post-content" [innerHTML]="getExcerpt(post.content) | markdownLite"></div>
+      <div class="post-actions">
+        <a class="btn ghost" [routerLink]="['/posts', post.id]">Ver publicación</a>
+      </div>
+    </article>
+  </div>
+</section>

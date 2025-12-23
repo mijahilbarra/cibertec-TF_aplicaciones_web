@@ -1,0 +1,59 @@
+<section class="post-detail">
+  <div *ngIf="loading" class="state">Cargando publicacion...</div>
+  <div *ngIf="!loading && error" class="state error">{{ error }}</div>
+
+  <ng-container *ngIf="!loading && !error && post">
+    <div class="post-header">
+      <a class="btn ghost" routerLink="/">Volver</a>
+      <div class="post-headline">
+        <h1>{{ post.title }}</h1>
+        <div class="post-meta">
+          <span>{{ post.authorName }}</span>
+          <span>{{ post.likes }} me gusta</span>
+          <span>{{ post.createdAt | date: 'mediumDate' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-content" [innerHTML]="post.content | markdownLite"></div>
+
+    <div class="comments">
+      <div class="comments-head">
+        <h2>Comentarios</h2>
+        <span>{{ comments.length }} en total</span>
+      </div>
+
+      <div *ngIf="comments.length === 0" class="empty">Aun no hay comentarios.</div>
+
+      <article class="comment-card" *ngFor="let comment of comments">
+        <div class="comment-meta">
+          <strong>{{ comment.authorName }}</strong>
+          <span>{{ comment.createdAt | date: 'medium' }}</span>
+        </div>
+        <p>{{ comment.content }}</p>
+      </article>
+
+      <div class="comment-form" *ngIf="authService.isLoggedIn(); else loginCta">
+        <label>
+          Deja tu comentario
+          <textarea
+            rows="4"
+            name="comment"
+            [(ngModel)]="commentText"
+            placeholder="Escribe aqui..."
+          ></textarea>
+        </label>
+        <button class="btn primary" type="button" (click)="submitComment()" [disabled]="!commentText.trim()">
+          Publicar comentario
+        </button>
+      </div>
+
+      <ng-template #loginCta>
+        <div class="comment-login">
+          <p>Inicia sesion para comentar.</p>
+          <a class="btn primary" routerLink="/login">Ingresar</a>
+        </div>
+      </ng-template>
+    </div>
+  </ng-container>
+</section>

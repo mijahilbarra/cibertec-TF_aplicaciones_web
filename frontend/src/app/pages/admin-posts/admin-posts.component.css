@@ -1,0 +1,73 @@
+.admin {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.panel {
+  background: rgba(16, 18, 24, 0.7);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 1.8rem;
+}
+
+.panel h1 {
+  font-family: var(--font-display);
+  margin-bottom: 0.4rem;
+}
+
+.panel p {
+  color: var(--muted);
+  margin-bottom: 1.4rem;
+}
+
+.post-card {
+  padding: 1.2rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  margin-bottom: 1rem;
+}
+
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.6rem;
+}
+
+.post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.post-actions .btn {
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+}
+
+.btn.danger {
+  background: linear-gradient(120deg, #ff6b6b, #ff4d4d);
+  color: #1a0b0b;
+  box-shadow: 0 10px 16px rgba(255, 77, 77, 0.25);
+}
+
+.meta {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.post-content h1,
+.post-content h2,
+.post-content h3 {
+  font-family: var(--font-display);
+}
+
+.state {
+  color: var(--muted);
+}
+
+.state.error {
+  color: #ffb4b4;
+}

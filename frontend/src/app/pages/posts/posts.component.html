@@ -1,0 +1,74 @@
+<section class="posts-page">
+  <div class="editor">
+    <h1>{{ editingId ? 'Editar publicación' : 'Crear publicación' }}</h1>
+    <form (ngSubmit)="submit()">
+      <label>
+        Título
+        <input type="text" name="title" [(ngModel)]="title" required />
+      </label>
+      <label>
+        Contenido
+        <textarea name="content" rows="8" [(ngModel)]="content" required></textarea>
+      </label>
+      <div class="label-group">
+        <label>
+          Etiqueta existente
+          <select name="labelId" [(ngModel)]="selectedLabelId" [disabled]="labelsLoading">
+            <option [ngValue]="null">Selecciona una etiqueta</option>
+            <option *ngFor="let label of labels" [ngValue]="label.id">{{ label.name }}</option>
+          </select>
+        </label>
+        <label>
+          Nueva etiqueta
+          <input
+            type="text"
+            name="newLabel"
+            maxlength="40"
+            [(ngModel)]="newLabel"
+            placeholder="Ej. Angular"
+          />
+        </label>
+      </div>
+      <p class="label-hint">Si escribes una nueva etiqueta se creará automáticamente.</p>
+      <div class="editor-actions">
+        <button class="btn primary" type="submit" [disabled]="saving">
+          {{ saving ? 'Guardando...' : (editingId ? 'Actualizar publicación' : 'Publicar') }}
+        </button>
+        <button class="btn ghost" type="button" *ngIf="editingId" (click)="cancelEdit()">
+          Cancelar
+        </button>
+      </div>
+      <p *ngIf="error" class="error">{{ error }}</p>
+    </form>
+
+    <div class="preview">
+      <h3>Vista previa</h3>
+      <div class="post-content" [innerHTML]="content | markdownLite"></div>
+    </div>
+  </div>
+
+  <div class="post-list">
+    <div class="list-head">
+      <h2>Tus publicaciones</h2>
+      <span>{{ posts.length }} en total</span>
+    </div>
+
+    <div *ngIf="loading" class="state">Cargando...</div>
+
+    <article class="post-card" *ngFor="let post of posts">
+      <div class="post-header">
+        <div class="post-title">
+          <h3>{{ post.title }}</h3>
+          <span *ngIf="post.labelName" class="label-chip">{{ post.labelName }}</span>
+        </div>
+        <div class="meta">{{ post.likes }} me gusta</div>
+      </div>
+      <div class="post-content" [innerHTML]="post.content | markdownLite"></div>
+      <div class="post-actions">
+        <button class="btn ghost" type="button" (click)="edit(post)">Editar</button>
+        <button class="btn ghost" type="button" (click)="remove(post)">Eliminar</button>
+        <button class="btn primary" type="button" (click)="like(post)">Me gusta</button>
+      </div>
+    </article>
+  </div>
+</section>
